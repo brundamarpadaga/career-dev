@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Dashboard</title>
+
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #262b36;
+    --text: #e6e8eb;
+    --muted: #9aa2b1;
+    --accent: #5eb0ff;
+    --accent2: #7ee3a3;
+    --warn: #f2b84b;
+    --skip: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    line-height: 1.55;
+  }
+  body.wide { max-width: 1360px; }
+  nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  nav a.active, nav a:hover { color: var(--text); background: var(--panel); }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 24px; }
+  h3 { font-size: 15px; color: var(--accent); margin-top: 24px; }
+  .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  p { color: var(--text); }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  strong { color: #fff; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 16px 0 28px; font-size: 13.5px; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  th { background: var(--panel); color: var(--muted); font-weight: 600; position: sticky; top: 0; }
+  tr:nth-child(even) td { background: #12141a; }
+  /* Job tracker table: Date | Role | Company | Source | Link | Platform | Status | Notes */
+  table.tracker-table th:nth-child(1), table.tracker-table td:nth-child(1) { width: 7%; }
+  table.tracker-table th:nth-child(2), table.tracker-table td:nth-child(2) { width: 13%; }
+  table.tracker-table th:nth-child(3), table.tracker-table td:nth-child(3) { width: 11%; }
+  table.tracker-table th:nth-child(4), table.tracker-table td:nth-child(4) { width: 7%; }
+  table.tracker-table th:nth-child(5), table.tracker-table td:nth-child(5) { width: 6%; }
+  table.tracker-table th:nth-child(6), table.tracker-table td:nth-child(6) { width: 8%; }
+  table.tracker-table th:nth-child(7), table.tracker-table td:nth-child(7) { width: 9%; }
+  table.tracker-table th:nth-child(8), table.tracker-table td:nth-child(8) { width: 39%; }
+  /* Skills-roadmap gaps table: Date | Skill/tech gap | Seen in posting | How to close it */
+  table.gaps-table th:nth-child(1), table.gaps-table td:nth-child(1) { width: 8%; }
+  table.gaps-table th:nth-child(2), table.gaps-table td:nth-child(2) { width: 20%; }
+  table.gaps-table th:nth-child(3), table.gaps-table td:nth-child(3) { width: 27%; }
+  table.gaps-table th:nth-child(4), table.gaps-table td:nth-child(4) { width: 45%; }
+  .status-good { color: var(--accent2); font-weight: 600; }
+  .status-drafted { color: var(--accent); font-weight: 600; }
+  .status-skip { color: var(--skip); }
+  .status-review { color: var(--warn); font-weight: 600; }
+  .status-blocked { color: #f28b82; font-weight: 600; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; margin: 20px 0 32px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .card h3 { margin-top: 0; }
+  .card .n { font-size: 30px; font-weight: 700; color: var(--text); }
+  .banner {
+    background: linear-gradient(135deg, rgba(126,227,163,0.12), rgba(94,176,255,0.10));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+  .banner strong { color: var(--accent2); }
+  .task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 12px; margin: 16px 0 28px; }
+  .task-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .task-card.focus { border-color: var(--accent2); background: linear-gradient(135deg, rgba(126,227,163,0.09), var(--panel)); }
+  .task-card .task-title { font-weight: 600; color: #fff; font-size: 14.5px; margin-bottom: 6px; }
+  .task-card .task-detail { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .task-card .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag-today { background: rgba(126,227,163,0.18); color: var(--accent2); }
+  .tag-progress { background: rgba(94,176,255,0.18); color: var(--accent); }
+  .tag-waiting { background: rgba(242,184,75,0.18); color: var(--warn); }
+  .section-lead { color: var(--muted); font-size: 14.5px; margin: 4px 0 4px; }
+</style>
+
+
+</head>
+<body>
+<nav><a class="active" href="index.html">Overview</a><a class="" href="job-tracker.html">Job Tracker</a><a class="" href="skills-roadmap.html">Skills Roadmap</a><a class="" href="profile.html">Profile</a></nav>
+<h1>Career Dashboard</h1>
+<div class="updated">Last regenerated 2026-08-12 23:08</div>
+
+    <div class="banner">
+      <strong>46 new postings</strong> found in today's run — <strong>45 real matches</strong> worth your time so far. Every entry below is a posting a person actually read and judged against your real skills — that's the hard part, and it's already done.
+    </div>
+    
+    <div class="cards">
+      <div class="card"><h3>Total postings reviewed</h3><div class="n">381</div></div>
+      <div class="card"><h3>Strong matches</h3><div class="n">39</div></div>
+      <div class="card"><h3>Drafted, ready for your review</h3><div class="n">6</div></div>
+      <div class="card"><h3>Worth a second look</h3><div class="n">93</div></div>
+      <div class="card"><h3>Reviewed &amp; passed on</h3><div class="n">234</div></div>
+    </div>
+    
+    <h2>On deck</h2>
+    <p class="section-lead">Pulled straight from Google Tasks each run. Picking off even one of these — especially the highlighted one — counts as a good day.</p>
+    <div class="task-grid">
+        <div class="task-card focus">
+          <span class="tag tag-today">Due today</span>
+          <div class="task-title">Watch 3 videos of Mike Shah on C++</div>
+          <div class="task-detail">still tagged <strong>Today</strong>, recurring instance, rolled forward yet again. No evidence any instance has ever been completed — this has now reset every single day this tracker has checked it, many days running.</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-progress">In progress</span>
+          <div class="task-title">Take a look at intro to algorithms book</div>
+          <div class="task-detail">unchanged since 8/9, no due date.</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-progress">In progress</span>
+          <div class="task-title">Read Extreme C</div>
+          <div class="task-detail">still shown starting from page 257, no further movement detected since 8/9.</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-progress">In progress</span>
+          <div class="task-title">Work on getting humidity values correct on BME280</div>
+          <div class="task-detail">no due date, unchanged.</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-today">Due today</span>
+          <div class="task-title">Complete 3 chapters of Linux Foundation fundamentals</div>
+          <div class="task-detail">still shown "1 week ago" (flagged 1+ week overdue on 8/10; unchanged on 8/11; unchanged again today).</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-progress">In progress</span>
+          <div class="task-title">Work on a LeetCode-style C problem</div>
+          <div class="task-detail">still open, no date.</div>
+        </div>
+        <div class="task-card">
+          <span class="tag tag-waiting">Been waiting a while</span>
+          <div class="task-title">Read ARM Cortex-A8 documentation</div>
+          <div class="task-detail">now shown 11 weeks untouched (was 10+ weeks on 8/10-8/11) — the single most stale item on the list, zero movement across every check-in this tracker has seen.</div>
+        </div></div>
+    
+    <h2>Get around the dashboard</h2>
+    <ul>
+      <li><strong><a href="job-tracker.html">Job Tracker</a></strong> — every posting found, with clickable links, source, and status.</li>
+      <li><strong><a href="skills-roadmap.html">Skills Roadmap</a></strong> — real skill gaps found in postings, plus current study tasks.</li>
+      <li><strong><a href="profile.html">Profile</a></strong> — skills, experience, and work-authorization notes used to triage postings.</li>
+    </ul>
+    <p>These pages are static snapshots regenerated from the underlying .md files each time the job-search automation runs (or whenever <code>build_pages.py</code> is re-run). Edit the .md files as the source of truth; the .html files are just for easy browsing.</p>
+    
+</body>
+</html>

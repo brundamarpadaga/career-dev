@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Roadmap</title>
+
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --border: #262b36;
+    --text: #e6e8eb;
+    --muted: #9aa2b1;
+    --accent: #5eb0ff;
+    --accent2: #7ee3a3;
+    --warn: #f2b84b;
+    --skip: #6b7280;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    line-height: 1.55;
+  }
+  body.wide { max-width: 1360px; }
+  nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  nav a.active, nav a:hover { color: var(--text); background: var(--panel); }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  h2 { font-size: 19px; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 24px; }
+  h3 { font-size: 15px; color: var(--accent); margin-top: 24px; }
+  .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  p { color: var(--text); }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  strong { color: #fff; }
+  a { color: var(--accent); }
+  a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 16px 0 28px; font-size: 13.5px; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  th { background: var(--panel); color: var(--muted); font-weight: 600; position: sticky; top: 0; }
+  tr:nth-child(even) td { background: #12141a; }
+  /* Job tracker table: Date | Role | Company | Source | Link | Platform | Status | Notes */
+  table.tracker-table th:nth-child(1), table.tracker-table td:nth-child(1) { width: 7%; }
+  table.tracker-table th:nth-child(2), table.tracker-table td:nth-child(2) { width: 13%; }
+  table.tracker-table th:nth-child(3), table.tracker-table td:nth-child(3) { width: 11%; }
+  table.tracker-table th:nth-child(4), table.tracker-table td:nth-child(4) { width: 7%; }
+  table.tracker-table th:nth-child(5), table.tracker-table td:nth-child(5) { width: 6%; }
+  table.tracker-table th:nth-child(6), table.tracker-table td:nth-child(6) { width: 8%; }
+  table.tracker-table th:nth-child(7), table.tracker-table td:nth-child(7) { width: 9%; }
+  table.tracker-table th:nth-child(8), table.tracker-table td:nth-child(8) { width: 39%; }
+  /* Skills-roadmap gaps table: Date | Skill/tech gap | Seen in posting | How to close it */
+  table.gaps-table th:nth-child(1), table.gaps-table td:nth-child(1) { width: 8%; }
+  table.gaps-table th:nth-child(2), table.gaps-table td:nth-child(2) { width: 20%; }
+  table.gaps-table th:nth-child(3), table.gaps-table td:nth-child(3) { width: 27%; }
+  table.gaps-table th:nth-child(4), table.gaps-table td:nth-child(4) { width: 45%; }
+  .status-good { color: var(--accent2); font-weight: 600; }
+  .status-drafted { color: var(--accent); font-weight: 600; }
+  .status-skip { color: var(--skip); }
+  .status-review { color: var(--warn); font-weight: 600; }
+  .status-blocked { color: #f28b82; font-weight: 600; }
+  code { background: var(--panel); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 14px; margin: 20px 0 32px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .card h3 { margin-top: 0; }
+  .card .n { font-size: 30px; font-weight: 700; color: var(--text); }
+  .banner {
+    background: linear-gradient(135deg, rgba(126,227,163,0.12), rgba(94,176,255,0.10));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 15.5px;
+  }
+  .banner strong { color: var(--accent2); }
+  .task-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 12px; margin: 16px 0 28px; }
+  .task-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .task-card.focus { border-color: var(--accent2); background: linear-gradient(135deg, rgba(126,227,163,0.09), var(--panel)); }
+  .task-card .task-title { font-weight: 600; color: #fff; font-size: 14.5px; margin-bottom: 6px; }
+  .task-card .task-detail { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .task-card .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag-today { background: rgba(126,227,163,0.18); color: var(--accent2); }
+  .tag-progress { background: rgba(94,176,255,0.18); color: var(--accent); }
+  .tag-waiting { background: rgba(242,184,75,0.18); color: var(--warn); }
+  .section-lead { color: var(--muted); font-size: 14.5px; margin: 4px 0 4px; }
+</style>
+
+
+</head>
+<body>
+<nav><a class="" href="index.html">Overview</a><a class="" href="job-tracker.html">Job Tracker</a><a class="active" href="skills-roadmap.html">Skills Roadmap</a><a class="" href="profile.html">Profile</a></nav>
+<h1>Skills Roadmap</h1>
+<div class="updated">Last regenerated 2026-08-12 23:08</div>
+<p>Gaps identified from real job postings vs. profile.md — not hypothetical, only things actually seen required/preferred in postings Brunda is interested in. Never add a skill to profile.md as "experienced" just because it's on this list — this is a to-do list, not a resume edit.</p>
+<h2>Currently in progress (from Google Tasks, re-verified 2026-08-12)</h2>
+<p>My Tasks (7 active, same count and same 7 items as every check-in since 8/9 — no items added or completed across four consecutive runs now):
+- Watch 3 videos of Mike Shah on C++ — still tagged <strong>Today</strong>, recurring instance, rolled forward yet again. No evidence any instance has ever been completed — this has now reset every single day this tracker has checked it, many days running.
+- Take a look at intro to algorithms book — unchanged since 8/9, no due date.
+- Read Extreme C — still shown starting from page 257, no further movement detected since 8/9.
+- Work on getting humidity values correct on BME280 — no due date, unchanged.
+- Complete 3 chapters of Linux Foundation fundamentals — still shown "1 week ago" (flagged 1+ week overdue on 8/10; unchanged on 8/11; unchanged again today).
+- Work on a LeetCode-style C problem — still open, no date.
+- Read ARM Cortex-A8 documentation — now shown 11 weeks untouched (was 10+ weeks on 8/10-8/11) — the single most stale item on the list, zero movement across every check-in this tracker has seen.</p>
+<p>next week list: 0 active, 2 completed — still no active items.</p>
+<p>Also: Ethernet + PetaLinux project (BME280 + MQTT/TLS expansion, see portfolio) is in-progress per the portfolio README but is still NOT on the Google Tasks list.</p>
+<h2>Run note (2026-08-12, second check-in today): Upwork still Cloudflare-blocked</h2>
+<p>Re-checked Upwork this run — same Cloudflare "Verify you are human" bot-detection page as earlier today, no search results reachable. Per hard rules against bypassing CAPTCHAs/bot-detection, skipped again without attempting to click through. This is now a persistent block across two check-ins today (not a one-off) — a manual login-session refresh from her own browser is probably needed before automated Upwork checks will work again.</p>
+<h2>Run note (2026-08-12, second check-in today): LinkedIn/Indeed detail panels frequently not rendering</h2>
+<p>A meaningful fraction of new postings found this run (Garmin, ASSA ABLOY, EO Solutions, LEAP, CesiumAstro, both Edison Smart reqs, Lumitec, MSA, Onto Innovation, Applied Intuition, Qualcomm Modem SW Engineer, Synapse-ITS, KLA, CU Boulder) had job-description panels that didn't render text content despite retries — logged as "needs review" per the ambiguity rule rather than guessing at fit. Worth a manual look at these, especially the ones with promising titles/pay bands (CU Boulder's entry-friendly $70-80K band, Qualcomm's strong hit-rate pattern this cycle).</p>
+<h2>Run note (2026-08-12, second check-in today): Google Tasks re-verified, still no movement</h2>
+<p>Checked tasks.google.com again — all 7 "My Tasks" items are unchanged from the state already logged below (same items, same "Today"/1 week ago/11 weeks ago staleness). No new items added, none completed. Confirms the pattern has now held across five consecutive check-ins.</p>
+<h2>Recurring blocker: ITAR / citizenship requirements (not a skill gap — now resolved, see profile.md)</h2>
+<p>Confirmed 2026-07-31: [redacted — her exact citizenship/visa status, see profile.md]. So SpaceX Development Test Engineer Battery (quals matched well otherwise), Radiance Technologies Entry-level Microelectronics R&amp;D Engineer (excellent skills overlap — Verilog/VHDL, Vivado/Quartus, PCB, embedded Linux, JTAG), and the Gathol Industries FPGA/RTL Upwork contract ("U.S. Persons only") were correctly skipped — these are genuine hard blockers (ITAR/clearance), not sponsorship issues. Going forward: keep skipping citizenship/clearance-required postings, but do NOT skip postings that merely say "no sponsorship available" if your own status qualifies for those.</p>
+<h2>Gaps identified from postings</h2>
+<table class="gaps-table">
+<thead>
+<tr>
+<th>Date</th>
+<th>Skill/tech gap</th>
+<th>Seen in posting</th>
+<th>How to close it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-08-12</td>
+<td>Manually translating MATLAB algorithms to C/C++ without Simulink/auto-codegen tools</td>
+<td>Field Medical — Firmware Engineer</td>
+<td>First sighting of hand-porting MATLAB to C as an explicit required qualification (distinct from just "MATLAB scripting," which she already has). Single sighting, and the posting was skipped primarily on a 5+ yr hard experience gate anyway — not worth dedicated study time yet, but watch for recurrence on medical-device/signal-processing firmware postings specifically.</td>
+</tr>
+<tr>
+<td>2026-08-12</td>
+<td>OpenBMC / Redfish / BMC (baseboard management controller) firmware</td>
+<td>Hewlett Packard Enterprise — Manageability Firmware Engineer</td>
+<td>Second sighting of BMC-specific firmware work (first was CoreWeave's AMI BMC/OpenBMC posting, 8/8). Both times listed as preferred/desired knowledge, not a hard required gate, and this HPE posting was still logged as a good match without it (Yocto experience covers most of the adjacent skill surface). Not worth dedicated study time yet at two sightings, but a natural extension of her existing Yocto/BitBake work if a third sighting shows up — watch for recurrence in server/cloud-hardware firmware postings specifically.</td>
+</tr>
+<tr>
+<td>2026-08-12</td>
+<td>Flight Management System (FMS) domain experience, mandatory (not preferred)</td>
+<td>Transcend Softech LLC — Embedded C++ Software Consultant; Cyient — Embedded Software Engineer C++ FMS Domain</td>
+<td>Third sighting of FMS specifically (first was New York Technology Partners 8/4, "FMS, HMI &amp; DO178C Mandatory") but first time seeing it twice in the same day from two different employers, both listing it as "mandatory," not preferred. Distinct from the broader DO-178C/avionics-certification gap already tracked — FMS is a narrower, named avionics subsystem specialty with zero evidence in profile.md. Crossing the recurrence threshold used elsewhere in this roadmap — not worth a study pass (this is a domain-specific, employer-taught specialty, not a syllabus item), but worth noting these postings are essentially unreachable without direct FMS experience.</td>
+</tr>
+<tr>
+<td>2026-08-11</td>
+<td>Dyno/actuation test-system development (EtherCAT servo drives, Matlab/Simulink Real-Time, Speedgoat)</td>
+<td>Figure (Figure AI) — Test Development Engineer, Actuation Systems</td>
+<td>First sighting of dynamometer/actuation-test-system engineering as its own specialty distinct from her general hardware-validation background (oscilloscope/logic-analyzer/Python scripting). Combined with an 8+ yr hard experience gate on this specific posting, not worth study time yet — watch for recurrence in robotics-hardware-validation postings specifically before investing in a Simulink Real-Time/EtherCAT primer.</td>
+</tr>
+<tr>
+<td>2026-08-11</td>
+<td>Quantum-communications R&amp;D specialty (Time-to-Digital Converter architectures, PYNQ, quantum network nodes)</td>
+<td>Strativia — FPGA Engineer (quantum communications R&amp;D)</td>
+<td>First sighting of quantum-networking FPGA work as its own distinct specialty from general Verilog/VHDL/embedded-firmware work. Her SystemVerilog/FPGA background is coursework + personal-project level (Nexys A7/Zynq), with no TDC, PYNQ, or quantum-signal-processing exposure. Single sighting on a niche government-research contractor — not worth study time unless quantum-computing/quantum-networking postings keep recurring.</td>
+</tr>
+<tr>
+<td>2026-08-11</td>
+<td>GNSS/GPS embedded firmware (low-level C/C++ for GPS tracking systems)</td>
+<td>SCRAM Systems — Embedded Firmware Engineer</td>
+<td>Listed as a required (not preferred) qualification alongside Zephyr on the same posting — no GPS/GNSS work anywhere in profile.md or the GitHub project list. Single sighting on a location-tracking-hardware company — not worth dedicated study time yet, but watch for recurrence given how often GNSS pairs with asset-tracking/IoT firmware roles.</td>
+</tr>
+<tr>
+<td>2026-08-11</td>
+<td>Zephyr RTOS as a hard required qualification (not just "preferred")</td>
+<td>SCRAM Systems — Embedded Firmware Engineer</td>
+<td>First sighting of Zephyr listed under required "Education and Experience" rather than as a nice-to-have — she is explicitly not experienced with any RTOS other than FreeRTOS per profile.md, so this was a genuine disqualifying gap on an otherwise strong bare-metal/embedded-Linux match. Single sighting — watch for recurrence before investing study time (Zephyr basics would be a natural extension of her existing FreeRTOS/MicroBlaze and STM32F767ZI RTOS work).</td>
+</tr>
+<tr>
+<td>2026-08-09</td>
+<td>BLE/SoftAP provisioning (ESP32) + nRF52 (Nordic BLE SoC)</td>
+<td>Upwork — ESP32 Smart Alarm Clock (BLE/SoftAP, nice-to-have) and BLE Wearable Hardware Engineer (nRF52, required)</td>
+<td>Second and third BLE sightings in one day, now across two different vendor platforms (ESP32 and Nordic nRF52) rather than just STM32. The ESP32 posting was still a strong overall match without it (BLE listed as an alternative to SoftAP, not a hard gate), but the nRF52 wearable gig required it outright plus a specific SoC (nRF52) she has no experience with. Three sightings of BLE in this cycle now — crossing the recurrence threshold used elsewhere in this roadmap (e.g. BIOS/UEFI, camera systems). Worth a basic BLE GATT/peripheral-role primer (e.g. on ESP32, since she already has that hardware) if a fourth sighting shows up.</td>
+</tr>
+<tr>
+<td>2026-08-09</td>
+<td>BLE (Bluetooth Low Energy) protocol implementation on STM32</td>
+<td>Upwork — STM32 Firmware Development for Datalogger</td>
+<td>First sighting of BLE specifically as a screening question (not just a nice-to-have keyword) on an otherwise strong, low-bar STM32 match. She has BlueZ/Bluetooth-adjacent exposure only through the Brunswick Corporation posting's preferred list, not hands-on BLE work — profile's protocol list has no Bluetooth entry at all. Single sighting on a small Upwork gig — not worth dedicated study time yet, but watch for recurrence given how often BLE pairs with consumer/wearable STM32 gigs.</td>
+</tr>
+<tr>
+<td>2026-08-08</td>
+<td>DSP architecture / DSP processor programming (ADI SHARC, TI C7x, asymmetrical multi-core SoC, streaming audio)</td>
+<td>Bose — Embedded Software Engineer (Active Sound Management)</td>
+<td>First sighting of DSP-processor-specific firmware as its own distinct specialty from general embedded C/C++. She has signal-processing-adjacent coursework and PID/PWM control work but no hands-on DSP-architecture programming (SHARC/C7x-class processors). Single sighting, and this posting also had a hard 3+ yr experience gate — not worth dedicated study time yet, but watch for recurrence in audio/automotive-electronics firmware postings specifically.</td>
+</tr>
+<tr>
+<td>2026-08-07</td>
+<td>Camera/vision pipeline integration (MIPI CSI-2, ISP tuning, V4L2)</td>
+<td>AMD — Embedded Software Engineer, Physical AI</td>
+<td>Second sighting of this specialty (first was Skild AI Camera Systems Software Engineer, 8/3) — listed as "preferred" alongside strong genuine overlap elsewhere in the posting (Yocto/BSP, Vivado/Vitis/FPGA, JTAG debugging). She has device-tree/driver-debugging experience but nothing camera-sensor-specific. Two sightings now from different companies (robotics startup and AMD) — worth watching for a third before investing study time, per the same threshold used for the BIOS/UEFI gap.</td>
+</tr>
+<tr>
+<td>2026-08-07</td>
+<td>SAE J1939 protocol (automotive/heavy-equipment CAN application layer — PGN broadcast/request/parse, transport protocol)</td>
+<td>Upwork — Embedded Systems Engineer for SAE J1939</td>
+<td>First sighting of SAE J1939 specifically (distinct from the earlier AUTOSAR/CAN-FD/LIN/FlexRay automotive-validation gap logged 8/3). She has general "familiar with CAN" per profile but no hands-on J1939 application-layer or transport-protocol work. Single sighting on a small, brand-new-client Upwork gig — not worth dedicated study time yet, but watch for recurrence given how often CAN-adjacent automotive/heavy-equipment gigs show up.</td>
+</tr>
+<tr>
+<td>2026-08-06</td>
+<td>UVM/SystemVerilog production verification methodology</td>
+<td>Arrow Electronics/eInfochips — Senior Design Verification Engineer</td>
+<td>Third sighting of this specific gap (Cisco FPGA Hardware Engineer 8/1, TenX Semi 8/4) — her SystemVerilog background is coursework + a single TinyALU testbench on the Siemens Veloce emulator, not production UVM constrained-random verification. Consistently paired with "Senior" titles, so this reads as an experience-tier gap rather than a pure skill gap — same category as the AOSP-kernel and production-FPGA gaps already flagged as longer-term, not quick-study items.</td>
+</tr>
+<tr>
+<td>2026-08-06</td>
+<td>LVGL / SquareLine Studio embedded GUI framework</td>
+<td>Upwork — Embedded Developer for ESP32-S3 Jump Pack (SNAPACK)</td>
+<td>First sighting of LVGL/SquareLine touchscreen-UI work as the core (not incidental) deliverable on an otherwise-good ESP32 firmware match. She has ESP32/ESP8266 sensor-firmware experience but no embedded GUI framework experience. Single sighting, small-budget Upwork gig — not worth study time yet unless it recurs on higher-value contracts.</td>
+</tr>
+<tr>
+<td>2026-08-06</td>
+<td>BIOS/UEFI firmware development</td>
+<td>NVIDIA — System Software Engineer, UEFI Firmware</td>
+<td>Third sighting this cycle (Microsoft 8/1, 8/4; Infobahn Softworld 8/3) — NVIDIA's posting actually lists UEFI/ACPI/SMBIOS as "preferred," with the hard requirement being 2+ yrs low-level OS/ARM experience, so this specific posting was skipped on experience-years rather than the UEFI gap itself. Third sighting threshold reached — worth a basic UEFI/EDK2 primer if firmware-team postings at server/cloud/GPU hardware companies keep recurring.</td>
+</tr>
+<tr>
+<td>2026-08-06</td>
+<td>Rust programming</td>
+<td>Primary — Firmware Engineer (power electronics, stealth SF hardware startup)</td>
+<td>Second sighting overall (first was Axon 7/30, where it was only "preferred" alongside Go) but the first sighting as a hard must-have with no C/C++ alternative offered — this posting wants Rust specifically for the firmware, not as a nice-to-have. Still only two data points, but worth a basic-syntax pass (Rust Book ch. 1-6) if a third sighting shows up, especially since it keeps pairing with power-electronics/embedded-firmware roles rather than generic software roles.</td>
+</tr>
+<tr>
+<td>2026-08-05</td>
+<td>Power-electronics-specific embedded software (high-speed ADC sampling, high-res PWM for power stages, functional isolation/FFI, UL cert familiarity)</td>
+<td>Redwood Materials — Embedded Software Engineer, Power Electronics</td>
+<td>First sighting of power-conversion-specific firmware as its own distinct specialty from general embedded/motor-PWM work. She has PWM/PID control experience (FPGA LED-intensity project) and Cortex-M/STM32 depth, but not high-speed power-stage ADC/PWM synchronization or safety-isolation design. Single sighting — not worth dedicated study time yet, but watch for recurrence in power-electronics/energy-storage firmware postings specifically.</td>
+</tr>
+<tr>
+<td>2026-08-04</td>
+<td>BIOS/UEFI firmware development (EDK2, platform init, bootloaders at the BIOS layer)</td>
+<td>Microsoft — Firmware Engineer II (SCHIE, Cloud BIOS/UEFI CoE)</td>
+<td>Second sighting this week (first was Infobahn Softworld's Austin contract role on 8/3) — a distinct specialty from general embedded/bootloader work she already has (PetaLinux U-Boot-adjacent experience doesn't transfer directly to x86 server BIOS/UEFI). Two sightings in one week from very different employers (startup contract shop and Microsoft) suggests this could keep recurring in server/cloud-hardware firmware postings specifically — worth a basic UEFI/EDK2 primer if a third sighting shows up, but not urgent yet.</td>
+</tr>
+<tr>
+<td>2026-08-04</td>
+<td>Real-time DSP / audio-synthesis architecture (multi-voice synth engines, ladder filters, deterministic real-time audio)</td>
+<td>Upwork — Senior Embedded Audio/DSP Engineer, Hardware Synthesizer</td>
+<td>First sighting of audio-DSP synthesis as its own specialty distinct from general embedded C/C++. Combined with the same posting wanting PCB design (already a known, recurring gap), this is a two-gap combo she doesn't currently have evidence for. Single sighting only — not worth study time unless audio/synth-hardware gigs keep recurring on Upwork specifically.</td>
+</tr>
+<tr>
+<td>2026-08-03</td>
+<td>Camera systems / embedded vision integration (MIPI CSI-2, GMSL/FPD-Link, V4L2 Linux camera drivers, ISP/sensor bring-up)</td>
+<td>Skild AI — Camera Systems Software Engineer</td>
+<td>First sighting of camera-hardware integration as its own specialized track distinct from general embedded Linux driver work. She has device-tree and kernel-driver debugging experience but nothing camera-sensor-specific. A niche, deep specialty — not worth a quick study pass unless robotics/camera roles keep recurring with this same profile.</td>
+</tr>
+<tr>
+<td>2026-08-03</td>
+<td>AUTOSAR (Classic/Adaptive) and automotive validation protocols (CAN-FD, LIN, FlexRay, SOME/IP, DoIP)</td>
+<td>SpanIdea Systems — Embedded Firmware Validation Engineer (AUTOSAR &amp; HIL)</td>
+<td>First sighting as a hard, named requirement rather than generic "CAN bus" familiarity. She has general CAN familiarity but no AUTOSAR stack exposure. Combined with a 3+ yr experience gate on this specific posting, not worth deep study yet — watch for recurrence across automotive-validation postings specifically.</td>
+</tr>
+<tr>
+<td>2026-08-02</td>
+<td>Automotive electronics / in-vehicle embedded systems experience (CAN bus, ECUs, ADAS, telematics)</td>
+<td>Upwork — Firmware Engineer (Raspberry Pi / Embedded Linux / Hardware Debugging)</td>
+<td>First time this has shown up as an explicit REQUIRED (not preferred) qualification rather than a nice-to-have. She has protocol familiarity (CAN listed as "familiar with" in profile) but no automotive-specific project or vehicle-integration experience. Not urgent after a single sighting — flag and watch for recurrence before investing study time.</td>
+</tr>
+<tr>
+<td>2026-08-02</td>
+<td>Cellular/wireless protocol knowledge (5G NR PHY/MAC, OFDMA, Wi-Fi)</td>
+<td>Qualcomm — System Integration &amp; Test Engineer</td>
+<td>Preferred, not required, on this posting, and the posting itself was a good match without it (test/validation focus overlaps her background well). Not urgent, but if wireless-test roles keep surfacing, a basic 5G/Wi-Fi PHY primer would help in interviews.</td>
+</tr>
+<tr>
+<td>2026-08-02</td>
+<td>PCB design / ECAD (Altium) — third and fourth sightings</td>
+<td>Zooly Labs (LinkedIn consultant role), GE Vernova (Indeed), Skild AI Electrical Engineer (Greenhouse), TouchPoint Medical humidifier (Upwork)</td>
+<td>This gap keeps recurring across LinkedIn, Indeed, Greenhouse, and Upwork postings now — it's the single most common blocker on otherwise-strong hardware/firmware matches this week. Same suggestion stands (basic KiCad schematic + layout tutorial), but the recurrence across four platforms in one run suggests this is worth prioritizing over some of the other roadmap items if she wants to widen the hardware-adjacent applicant pool.</td>
+</tr>
+<tr>
+<td>2026-08-01</td>
+<td>PCB design / schematic capture in KiCad or similar (layout, Gerber generation, BOM)</td>
+<td>Upwork — Embedded Electronics Engineer (automotive volume knob controller)</td>
+<td>Second time this has shown up on Upwork hardware-from-scratch gigs (first was the RP2350 gauge job on 7/31). She can read schematics/datasheets but hasn't done PCB layout herself. If she wants to compete for Upwork "full board + firmware" contracts specifically, a basic KiCad tutorial (schematic capture + 2-layer board layout) would open up this class of gig — not needed for firmware-only roles.</td>
+</tr>
+<tr>
+<td>2026-08-01</td>
+<td>DO-178C DAL A/B requirements-based verification</td>
+<td>Belcan — Embedded Software Engineer (avionics display, urgent contract)</td>
+<td>Niche to avionics/aerospace firmware. Not urgent unless avionics postings keep recurring — if they do, a basic primer on DO-178C's verification/traceability process (not hands-on tooling) would help in interviews.</td>
+</tr>
+<tr>
+<td>2026-08-01</td>
+<td>Production FPGA/ASIC experience at a 4-7+ yr professional bar (spec-to-release, timing closure, UVM/VMM verification)</td>
+<td>Cisco — FPGA Hardware Engineer</td>
+<td>This is an experience-years gap, not a quick-study skill gap — same category as the AOSP kernel gap. Her FPGA work is coursework + personal projects (Nexys A7/MicroBlaze, Zynq), not paid production FPGA-to-silicon work. Flag as a longer-term target once she has any paid FPGA role, not something closable before the next application cycle.</td>
+</tr>
+<tr>
+<td>2026-08-01</td>
+<td>Medical-device firmware test/security tooling (Blackduck SCA, VectorCAST)</td>
+<td>Actalent — Firmware Engineer (medical device contract)</td>
+<td>Niche to regulated medical-device firmware shops. Not urgent, but if medical-device postings keep recurring, a quick read of what these tools do (static analysis / structural code coverage) would help in interviews even without hands-on time.</td>
+</tr>
+<tr>
+<td>2026-07-31</td>
+<td>BLDC motor control (FOC, PWM, current/position control) and ROS/DDS integration</td>
+<td>Skild AI — Firmware/Embedded Systems Engineer</td>
+<td>Preferred, not required, on this posting, but robotics-firmware roles keep pairing RTOS/protocol work with motor-control and ROS experience. A basic ROS tutorial + FOC primer would help for this class of role (robotics companies specifically).</td>
+</tr>
+<tr>
+<td>2026-07-31</td>
+<td>Windows CE (WinCE) embedded application development</td>
+<td>BIOLASE — Firmware Engineer, Medical Devices</td>
+<td>Niche/legacy but still shows up in medical-device firmware postings alongside FreeRTOS. Not worth deep study unless it keeps recurring — flag and move on for now.</td>
+</tr>
+<tr>
+<td>2026-07-30</td>
+<td>Web front-end basics (HTML/CSS/JS/React)</td>
+<td>Panasonic Avionics — MTS I, Software Engineer (Embedded)</td>
+<td>Some embedded-adjacent roles expect light web/API skills alongside firmware. A short React/REST refresher would widen the pool of eligible postings like this one.</td>
+</tr>
+<tr>
+<td>2026-07-30</td>
+<td>Embedded Android kernel/AOSP work</td>
+<td>Axon — Senior Firmware Engineer I</td>
+<td>Confirms the existing profile.md gap (application-layer Android only) shows up as a real requirement in industry postings. AOSP kernel/HAL work is a large lift — not a quick study item, flag as a longer-term gap rather than a task.</td>
+</tr>
+<tr>
+<td>2026-07-30</td>
+<td>Rust programming</td>
+<td>Axon — Senior Firmware Engineer I</td>
+<td>Not urgent given seniority mismatch on that specific posting, but Rust is showing up in firmware job requirements alongside C/C++ — worth a basic-syntax pass (e.g. "Rust Book" ch.1-6) if it keeps recurring.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
