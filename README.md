@@ -45,3 +45,11 @@ serve the folder with anything (`python3 -m http.server`, GitHub Pages, etc.).
 Nothing here talks to a job board or LLM automatically — it's just a
 lightweight way to keep your own search organized and skimmable. Plug it into
 whatever search workflow (manual or AI-assisted) you're already using.
+
+## Automating it with an AI agent
+
+If you want an agent (with browser access) to actually run the search and
+keep these files updated on a schedule, see
+[`automation-agent-prompt.md`](automation-agent-prompt.md) — a template of
+the recurring-task prompt this was built around, including tab hygiene,
+work-authorization triage rules, and the hard "never click Submit" guardrails.
